@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS SAA Ultimate Interactive Portal</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:#0b1120;
+    color:white;
+    display:flex;
+}
+.sidebar{
+    width:280px;
+    height:100vh;
+    overflow-y:auto;
+    position:fixed;
+    background:linear-gradient(180deg,#020617,#0f172a);
+    padding:25px;
+    border-right:2px solid #1e293b;
+}
+.logo{text-align:center;margin-bottom:30px;}
+.logo h1{font-size:42px;color:#38bdf8;}
+.logo p{color:#94a3b8;margin-top:10px;}
+
+.nav-link{
+    display:block;
+    padding:16px;
+    margin-bottom:14px;
+    background:#172554;
+    color:white;
+    text-decoration:none;
+    border-radius:16px;
+    transition:0.3s;
+}
+.nav-link:hover{
+    background:#2563eb;
+    transform:translateX(5px);
+}
+.nav-link i{margin-right:10px;}
+
+.main{
+    margin-left:300px;
+    width:calc(100% - 300px);
+    padding:30px;
+}
+
+.hero{
+    background:linear-gradient(135deg,#0ea5e9,#1d4ed8);
+    padding:40px;
+    border-radius:28px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.hero h1{font-size:46px;}
+.hero p{margin-top:10px;font-size:18px;}
+
+.badge{
+    margin-top:15px;
+    display:inline-block;
+    padding:10px 18px;
+    border-radius:30px;
+    background:#22c55e;
+}
+
+.stats{
+    margin-top:25px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+.card{
+    background:#111827;
+    padding:25px;
+    border-radius:22px;
+}
+.card i{font-size:30px;color:#38bdf8;}
+.card h3{margin-top:12px;color:#94a3b8;}
+.card p{margin-top:10px;font-size:34px;font-weight:bold;}
+
+.section{
+    margin-top:35px;
+    background:#111827;
+    padding:30px;
+    border-radius:25px;
+}
+
+.section h2{
+    color:#38bdf8;
+    margin-bottom:20px;
+}
+
+.lab-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.lab{
+    background:#0f172a;
+    padding:18px;
+    border-radius:15px;
+    border-left:5px solid #38bdf8;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.lab p{
+    color:#94a3b8;
+    font-size:13px;
+    margin-top:5px;
+}
+
+input[type="checkbox"]{
+    width:22px;
+    height:22px;
+    accent-color:#22c55e;
+}
+
+.notes-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.note-card{
+    background:#0f172a;
+    padding:22px;
+    border-radius:18px;
+    border:1px solid #1e293b;
+}
+
+.note-card h3{
+    color:#38bdf8;
+    margin-bottom:15px;
+}
+
+.note-card ul{
+    line-height:2;
+    color:#cbd5e1;
+}
+
+.note-card a{
+    display:inline-block;
+    margin-top:15px;
+    text-decoration:none;
+    background:#2563eb;
+    color:white;
+    padding:10px 16px;
+    border-radius:12px;
+}
+
+.mcq-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.mcq-card{
+    background:#0f172a;
+    padding:22px;
+    border-radius:18px;
+    text-align:center;
+}
+
+.mcq-card h3{
+    color:#38bdf8;
+    margin-bottom:10px;
+}
+
+.mcq-card a{
+    display:inline-block;
+    margin-top:15px;
+    background:#22c55e;
+    color:white;
+    text-decoration:none;
+    padding:10px 16px;
+    border-radius:12px;
+}
+
+.capstone{
+    margin-top:40px;
+    background:linear-gradient(135deg,#111827,#1e293b);
+    padding:40px;
+    border-radius:30px;
+    border:2px solid #38bdf8;
+}
+
+.arch-flow{
+    margin-top:30px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    align-items:center;
+}
+
+.arch{
+    background:#172554;
+    padding:16px 22px;
+    border-radius:15px;
+    border:1px solid #38bdf8;
+    font-weight:bold;
+}
+
+.arrow{
+    color:#38bdf8;
+    font-size:24px;
+}
+
+.footer{
+    margin-top:40px;
+    text-align:center;
+    color:#94a3b8;
+    padding-bottom:30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo">
+<h1>AWS SAA</h1>
+<p>Interactive Learning Journey</p>
+</div>
+
+<a href="#dashboard" class="nav-link"><i class="fa-solid fa-chart-line"></i>Dashboard</a>
+<a href="#domain1" class="nav-link"><i class="fa-solid fa-shield-halved"></i>Domain 1 Security</a>
+<a href="#domain2" class="nav-link"><i class="fa-solid fa-server"></i>Domain 2 Resiliency</a>
+<a href="#domain3" class="nav-link"><i class="fa-solid fa-gauge-high"></i>Domain 3 Performance</a>
+<a href="#domain4" class="nav-link"><i class="fa-solid fa-wallet"></i>Domain 4 Cost</a>
+<a href="#notes" class="nav-link"><i class="fa-solid fa-book"></i>Revision Notes</a>
+<a href="#mcqs" class="nav-link"><i class="fa-solid fa-brain"></i>MCQ Practice</a>
+<a href="#capstone" class="nav-link"><i class="fa-solid fa-diagram-project"></i>Capstone Project</a>
+
+</div>
+
+<div class="main">
+
+<div class="hero" id="dashboard">
+
+<div>
+<h1>AWS SAA Certification Portal</h1>
+<p>Learn → Practice → Build → Revise → Pass AWS SAA</p>
+<div class="badge">Target: September 2026</div>
+</div>
+
+<div>
+<h1>25%</h1>
+<p>Journey Completed</p>
+</div>
+
+</div>
+
+<div class="stats">
+
+<div class="card">
+<i class="fa-solid fa-list-check"></i>
+<h3>Completed Labs</h3>
+<p>7</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-book-open"></i>
+<h3>Domains Covered</h3>
+<p>1 / 4</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-brain"></i>
+<h3>MCQs Solved</h3>
+<p>10+</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-diagram-project"></i>
+<h3>Projects</h3>
+<p>1</p>
+</div>
+
+</div>
+
+<div class="section" id="domain1">
+
+<h2>Domain 1 – Design Secure Architectures</h2>
+
+<div class="lab-grid">
+
+<div class="lab"><div><h4>Secure IAM Setup</h4><p>MFA • IAM Users • Policies</p></div><input type="checkbox" checked></div>
+
+<div class="lab"><div><h4>Least Privilege</h4><p>Custom IAM Policies</p></div><input type="checkbox" checked></div>
+
+<div class="lab"><div><h4>EC2 → S3 IAM Role</h4><p>STS • Temporary Credentials</p></div><input type="checkbox" checked></div>
+
+<div class="lab"><div><h4>Cross Account Access</h4><p>AssumeRole • Trust Policies</p></div><input type="checkbox" checked></div>
+
+<div class="lab"><div><h4>Organizations + SCP</h4><p>Governance • Multi Account</p></div><input type="checkbox" checked></div>
+
+<div class="lab"><div><h4>IAM Identity Center</h4><p>SSO • Workforce Identity</p></div><input type="checkbox" checked></div>
+
+<div class="lab"><div><h4>S3 Bucket Policies</h4><p>Resource Based Policies</p></div><input type="checkbox" checked></div>
+
+</div>
+
+</div>
+
+<div class="section" id="notes">
+
+<h2>📘 Revision Notes</h2>
+
+<div class="notes-grid">
+
+<div class="note-card">
+<h3>IAM & STS</h3>
+
+<ul>
+<li>IAM = Identity Management</li>
+<li>STS = Temporary Credentials</li>
+<li>Least Privilege Principle</li>
+<li>Roles > Access Keys</li>
+<li>MFA for Root User</li>
+</ul>
+
+<a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html" target="_blank">Open AWS IAM Docs</a>
+
+</div>
+
+<div class="note-card">
+<h3>SCP & Organizations</h3>
+
+<ul>
+<li>Central Governance</li>
+<li>Explicit Deny Wins</li>
+<li>Multi-Account Security</li>
+<li>OU Hierarchy</li>
+<li>Guardrails</li>
+</ul>
+
+<a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html" target="_blank">Open SCP Docs</a>
+
+</div>
+
+<div class="note-card">
+<h3>SSO & Identity Center</h3>
+
+<ul>
+<li>Single Sign-On</li>
+<li>Permission Sets</li>
+<li>Centralized Workforce Access</li>
+<li>Temporary Sessions</li>
+<li>Enterprise Login Systems</li>
+</ul>
+
+<a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html" target="_blank">Open SSO Docs</a>
+
+</div>
+
+<div class="note-card">
+<h3>S3 Bucket Policies</h3>
+
+<ul>
+<li>Resource-Based Policies</li>
+<li>HTTPS Enforcement</li>
+<li>Explicit Deny</li>
+<li>Principal & Action</li>
+<li>Cross Account Bucket Access</li>
+</ul>
+
+<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-policy-language-overview.html" target="_blank">Open S3 Policy Docs</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="section" id="mcqs">
+
+<h2>🧠 MCQ Practice Hub</h2>
+
+<div class="mcq-grid">
+
+<div class="mcq-card">
+
+<h3>Domain 1 Security MCQs</h3>
+
+<p>IAM • STS • SCP • SSO • S3 Policies</p>
+
+<a href="https://tutorialsdojo.com/aws-certified-solutions-architect-associate-sample-exam-questions/" target="_blank">
+Practice MCQs
+</a>
+
+</div>
+
+<div class="mcq-card">
+
+<h3>Scenario-Based Questions</h3>
+
+<p>Real SAA Exam Scenarios</p>
+
+<a href="https://www.examtopics.com/exams/amazon/aws-certified-solutions-architect-associate-saa-c03/" target="_blank">
+Open Questions
+</a>
+
+</div>
+
+<div class="mcq-card">
+
+<h3>Official AWS Skill Builder</h3>
+
+<p>AWS Official Practice</p>
+
+<a href="https://explore.skillbuilder.aws/learn" target="_blank">
+Open Skill Builder
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="capstone" id="capstone">
+
+<h2>🚀 Final Capstone Project</h2>
+
+<p style="margin-top:15px;font-size:20px;">
+Enterprise Grade AWS Architecture
+</p>
+
+<div class="arch-flow">
+
+<div class="arch">Route53</div>
+<div class="arrow">➜</div>
+
+<div class="arch">CloudFront</div>
+<div class="arrow">➜</div>
+
+<div class="arch">WAF</div>
+<div class="arrow">➜</div>
+
+<div class="arch">ALB</div>
+<div class="arrow">➜</div>
+
+<div class="arch">Auto Scaling EC2</div>
+<div class="arrow">➜</div>
+
+<div class="arch">RDS Multi-AZ</div>
+
+</div>
+
+<div style="margin-top:30px;">
+
+<h3 style="color:#38bdf8;">Project Includes</h3>
+
+<ul style="margin-top:15px;line-height:2;color:#cbd5e1;">
+
+<li>Secure IAM + STS Architecture</li>
+<li>Cross Account Access</li>
+<li>SSO Authentication</li>
+<li>CloudTrail Auditing</li>
+<li>GuardDuty Threat Detection</li>
+<li>Highly Available Infrastructure</li>
+<li>Auto Scaling & Load Balancing</li>
+<li>Cost Optimization & Budgets</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+<h2>
+Consistency + Labs + Revision + MCQs = AWS Architect Mindset
+</h2>
+
+</div>
+
+</div>
+
+</body>
+</html>
